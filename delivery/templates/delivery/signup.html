@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - JobNexa </title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="signup-page">
+
+    <h1>Register for JobNexa</h1>
+    <p>Create your account as a Job Seeker or Admin</p>
+
+    <div class="container">
+
+        <form method="POST" action="{% url 'signup' %}">
+            {% csrf_token %}
+
+            <label>Register As:</label>
+            <select name="user_type" required>
+                <option value="Job Seeker">Job Seeker / Candidate</option>
+                <option value="Admin">Admin / Recruiter</option>
+            </select>
+
+            <label>Username:</label>
+            <input type="text" name="username" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" required>
+
+            <label>Email Address:</label>
+            <input type="email" name="email" required>
+
+            <label>Mobile Number:</label>
+            <input type="text" name="phone" required>
+
+            <label>Location / Address:</label>
+            <input type="text" name="address" required>
+
+            <button type="submit">SIGN UP</button>
+        </form>
+
+        <div class="links">
+            Already have an account?
+            <a href="{% url 'open_signin' %}">Sign in here</a>
+        </div>
+
+    </div>
+
+    <a class="back" href="/">Back to Home</a>
+
+</body>
+</html>

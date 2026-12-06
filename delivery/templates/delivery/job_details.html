@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | JobNexa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f4eee5;
+            font-family: Arial, sans-serif;
+            color: #263b35;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .topbar {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .topbar h3 {
+            margin: 0;
+            color: #075b4c;
+        }
+
+        .top-links a {
+            display: inline-block;
+            padding: 10px 14px;
+            margin: 3px;
+            background: #075b4c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .top-links a.logout {
+            background: #bd3540;
+        }
+
+        .job-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .job-heading {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-bottom: 1px solid #e5e5e5;
+            padding-bottom: 22px;
+            margin-bottom: 20px;
+        }
+
+        .company-logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .job-heading h1 {
+            color: #075b4c;
+            font-size: 25px;
+            margin: 0 0 8px;
+        }
+
+        .company-name {
+            color: #666;
+            margin: 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #d5f5e3;
+            color: #196f3d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .details-table td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #eeeeee;
+            line-height: 1.5;
+        }
+
+        .details-table td:first-child {
+            width: 35%;
+            color: #075b4c;
+            font-weight: bold;
+        }
+
+        .description {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f7faf8;
+            border-radius: 8px;
+        }
+
+        .description h3 {
+            color: #075b4c;
+            margin-top: 0;
+        }
+
+        .description p {
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .actions a,
+        .actions button {
+            display: inline-block;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: #e1eee9;
+            color: #075b4c;
+        }
+
+        .apply-btn {
+            background: #075b4c;
+            color: white;
+        }
+
+        .save-btn {
+            background: #e67e22;
+            color: white;
+        }
+
+        .actions a:hover,
+        .actions button:hover {
+            opacity: 0.85;
+        }
+
+        @media(max-width: 600px) {
+            .job-card {
+                padding: 18px;
+            }
+
+            .job-heading h1 {
+                font-size: 20px;
+            }
+
+            .details-table td {
+                padding: 10px 5px;
+                font-size: 14px;
+            }
+
+            .topbar {
+                padding: 15px;
+            }
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TOP NAVIGATION -->
+
+    <div class="topbar">
+
+        <h3>Job Details</h3>
+
+        <div class="top-links">
+            <a href="{% url 'jobseeker_home' %}">Dashboard</a>
+            <a href="{% url 'saved_jobs' %}">Saved Jobs</a>
+            <a href="{% url 'my_applications' %}">My Applications</a>
+            <a href="{% url 'signout' %}" class="logout">Log Out</a>
+        </div>
+
+    </div>
+
+    <!-- JOB DETAILS CARD -->
+
+    <div class="job-card">
+
+        <div class="job-heading">
+
+            {% if job.company_logo %}
+                <img src="{{ job.company_logo }}"
+                     alt="Company Logo"
+                     class="company-logo">
+            {% endif %}
+
+            <div>
+                <h1>{{ job.job_title }}</h1>
+                <p class="company-name">{{ job.company_name }}</p>
+
+                <span class="status">
+                    {{ job.job_status }}
+                </span>
+            </div>
+
+        </div>
+
+        <!-- JOB INFORMATION -->
+
+        <table class="details-table">
+
+            <tr>
+                <td>Job Role</td>
+                <td>{{ job.job_role }}</td>
+            </tr>
+
+            <tr>
+                <td>Company Name</td>
+                <td>{{ job.company_name }}</td>
+            </tr>
+
+            <tr>
+                <td>Employment Type</td>
+                <td>{{ job.employment_type }}</td>
+            </tr>
+
+            <tr>
+                <td>Experience Required</td>
+                <td>{{ job.experience_required }}</td>
+            </tr>
+
+            <tr>
+                <td>Salary Package</td>
+                <td>{{ job.salary_package }}</td>
+            </tr>
+
+            <tr>
+                <td>Number of Openings</td>
+                <td>{{ job.number_of_openings }}</td>
+            </tr>
+
+            <tr>
+                <td>Required Skills</td>
+                <td>{{ job.required_skills }}</td>
+            </tr>
+
+            <tr>
+                <td>Job Location</td>
+                <td>{{ job.job_location }}</td>
+            </tr>
+
+            <tr>
+                <td>Application Deadline</td>
+                <td>{{ job.application_deadline }}</td>
+            </tr>
+
+            <tr>
+                <td>Job Status</td>
+                <td>{{ job.job_status }}</td>
+            </tr>
+
+            {% if job.apply_link %}
+            <tr>
+                <td>Apply Link</td>
+                <td>
+                    <a href="{{ job.apply_link }}" target="_blank">
+                        Visit Application Link
+                    </a>
+                </td>
+            </tr>
+            {% endif %}
+
+        </table>
+
+        <!-- JOB DESCRIPTION -->
+
+        <div class="description">
+
+            <h3>Job Description</h3>
+
+            <p>{{ job.job_description }}</p>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+            <a href="{% url 'jobseeker_home' %}" class="back-btn">
+                Back to Dashboard
+            </a>
+
+            {% if job.job_status == 'Active' %}
+
+                <form method="POST" action="{% url 'apply_job' job.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="apply-btn">
+                        Apply Now
+                    </button>
+                </form>
+
+                <form method="POST" action="{% url 'save_job' job.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="save-btn">
+                        Save Job
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

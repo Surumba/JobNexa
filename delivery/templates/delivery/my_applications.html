@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | JobNexa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            min-height: 100vh;
+            background: #f4eee5;
+            font-family: Arial, sans-serif;
+            color: #263b35;
+        }
+
+        .applications-page {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .applications-nav {
+            background: white;
+            padding: 20px 22px;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .applications-nav h2 {
+            color: #075b4c;
+            margin: 0 0 7px;
+            font-size: 22px;
+        }
+
+        .applications-nav p {
+            color: #777;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            padding: 11px 15px;
+            background: #075b4c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: #064638;
+        }
+
+        .logout-btn {
+            background: #c0392b;
+        }
+
+        .page-title {
+            color: #075b4c;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .table-card {
+            background: white;
+            padding: 22px;
+            border-radius: 9px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border: 1px solid #e2e2e2;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+
+        th {
+            background: #e1eee9;
+            color: #183d32;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        tbody tr:hover {
+            background: #f8fbf9;
+        }
+
+        .company-name {
+            display: inline-block;
+            margin-top: 5px;
+            color: #075b4c;
+            font-weight: bold;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #fff0d5;
+            color: #99620b;
+        }
+
+        .status-shortlisted {
+            background: #d9f7e5;
+            color: #167344;
+        }
+
+        .status-selected {
+            background: #d9f7e5;
+            color: #167344;
+        }
+
+        .status-rejected {
+            background: #fbdede;
+            color: #a52d42;
+        }
+
+        .view-btn {
+            display: inline-block;
+            padding: 9px 13px;
+            background: #70508f;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .view-btn:hover {
+            background: #583b76;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+        }
+
+        .empty-message a {
+            color: #075b4c;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 18px 10px;
+            }
+
+            .applications-nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .table-card {
+                padding: 12px;
+            }
+
+            .page-title {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="applications-page">
+
+    <div class="applications-nav">
+
+        <div>
+            <h2>My Applications</h2>
+            <p>Candidate: {{ username }}</p>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'jobseeker_home' %}" class="nav-btn">
+                Job Listings
+            </a>
+
+            <a href="{% url 'saved_jobs' %}" class="nav-btn">
+                Saved Jobs
+            </a>
+
+            <a href="{% url 'signout' %}" class="nav-btn logout-btn">
+                Log Out
+            </a>
+        </div>
+
+    </div>
+
+    <h2 class="page-title">
+        My Application History ({{ applications|length }})
+    </h2>
+
+    <div class="table-card">
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title & Company</th>
+                        <th>Role & Location</th>
+                        <th>Applied Date</th>
+                        <th>Application Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for app in applications %}
+
+                    <tr>
+                        <td>
+                            <strong>{{ app.job.job_title }}</strong><br>
+                            <span class="company-name">
+                                {{ app.job.company_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>{{ app.job.job_role }}</strong><br>
+                            <small>{{ app.job.job_location }}</small>
+                        </td>
+
+                        <td>
+                            {{ app.applied_date|date:"M d, Y" }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge
+                                {% if app.application_status == 'Shortlisted' %}
+                                    status-shortlisted
+                                {% elif app.application_status == 'Selected' %}
+                                    status-selected
+                                {% elif app.application_status == 'Rejected' %}
+                                    status-rejected
+                                {% endif %}">
+                                {{ app.application_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a href="{% url 'job_details' app.job.id %}"
+                               class="view-btn">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            You have not applied for any jobs yet.
+                            <br><br>
+                            <a href="{% url 'jobseeker_home' %}">
+                                Browse Jobs
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,532 @@
+
+/* COMMON JOBNEXA DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    background: #f4eee5;
+    font-family: Arial, sans-serif;
+    color: #263b35;
+}
+
+h1, h2, h3 {
+    color: #075b4c;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card, .section, .form-container, .table-box {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button, .btn {
+    display: inline-block;
+    padding: 11px 17px;
+    background: #075b4c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover, .btn:hover {
+    background: #064638;
+}
+
+.delete-btn {
+    background: #b53245;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #e2e2e2;
+    text-align: left;
+}
+
+th {
+    background: #e1eee9;
+    color: #183d32;
+}
+
+.navigation {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.navigation a {
+    color: #075b4c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 650px) {
+    .card, .section, .form-container, .table-box {
+        padding: 15px;
+    }
+
+    table {
+        min-width: 550px;
+    }
+
+    .table-box {
+        overflow-x: auto;
+    }
+}
+/*---------------------------------------------------------------------------------*/
+/*SIGNUP PAGE DESIGN */
+
+body.signup-page {
+    display: block;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f4eee5;
+    margin: 0;
+    padding: 40px 20px;
+    color: #263b35;
+}
+
+.signup-page h1 {
+    color: #075b4c;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.signup-page > p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.signup-page .container {
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.signup-page label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.signup-page input,
+.signup-page select {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.signup-page button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #087c69;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.signup-page button:hover {
+    background: #065c4e;
+}
+
+.signup-page .back {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    background: #087c69;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.signup-page .links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.signup-page .links a {
+    color: #087c69;
+    font-weight: bold;
+}
+
+
+/*---------------------------------------------------------------------------------*/
+/* SignIn Page */
+
+ * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4eee5;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-card {
+            width: 400px;
+            max-width: 90%;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            border-top: 5px solid #075b4c;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        h2 {
+            text-align: center;
+            color: #075b4c;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input:focus {
+            outline: 2px solid #087c69;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #075b4c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #064638;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .links a {
+            color: #075b4c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+/* ------------------------- Admin Home ----------------------------------------*/
+/* ADMIN DASHBOARD */
+
+.admin-dashboard {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #f4eee5;
+    font-family: Arial, sans-serif;
+    color: #195a48;
+}
+
+.admin-dashboard .container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.admin-dashboard .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.admin-dashboard .heading {
+    color: #075b4c;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.admin-dashboard h1 {
+    color: #183d32;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.admin-dashboard .welcome {
+    color: #666;
+    font-size: 15px;
+}
+
+.admin-dashboard .logout {
+    background: #a52d42;
+    color: white;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.admin-dashboard .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.admin-dashboard .card {
+    background: white;
+    padding: 23px;
+    margin: 0;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.admin-dashboard .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-bottom: 4px solid #075b4c;
+}
+
+.admin-dashboard .card h4 {
+    font-size: 12px;
+    color: #666;
+    margin-top: 0;
+}
+
+.admin-dashboard .card h2 {
+    font-size: 34px;
+    margin-bottom: 0;
+    text-align: left;
+}
+
+.admin-dashboard .purple {
+    color: #a52d42;
+}
+
+.admin-dashboard .green {
+    color: #075b4c;
+}
+
+.admin-dashboard .orange {
+    color: #d47b25;
+}
+
+.admin-dashboard .blue {
+    color: #27669a;
+}
+
+.admin-dashboard .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.admin-dashboard .actions a {
+    display: inline-block;
+    padding: 13px 20px;
+    background: #2874A6;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.admin-dashboard .actions a:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 800px) {
+    .admin-dashboard .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .admin-dashboard .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard h1 {
+        font-size: 30px;
+    }
+}
+
+/* -------------------------POST NEW JOB PAGE ----------------------------------------*/
+/* POST NEW JOB PAGE */
+
+body.add-job-page {
+    margin: 0;
+    padding: 35px 15px;
+    min-height: 100vh;
+    background: #f4eee5;
+    font-family: Arial, sans-serif;
+    color: #263b35;
+}
+
+.add-job-page .container {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.add-job-page h1 {
+    color: #075b4c;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.add-job-page .subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.add-job-page .form-group {
+    margin-bottom: 18px;
+}
+
+.add-job-page label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.add-job-page input,
+.add-job-page select,
+.add-job-page textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.add-job-page input:focus,
+.add-job-page select:focus,
+.add-job-page textarea:focus {
+    outline: 2px solid #087c69;
+    border-color: #087c69;
+}
+
+.add-job-page textarea {
+    resize: vertical;
+}
+
+.add-job-page .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #075b4c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-job-page .submit-btn:hover {
+    background: #064638;
+}
+
+.add-job-page .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #075b4c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-job-page .back-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .add-job-page .container {
+        padding: 22px 16px;
+    }
+
+    .add-job-page h1 {
+        font-size: 25px;
+    }
+}
+
+

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job Track</title>
+</head>
+<body>
+
+    <h2>Edit Team Track</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Track / Sub-Role Title:</label>
+        <input type="text" name="track_title"
+               value="{{ track.track_title }}" required>
+
+        <br><br>
+
+        <label>Track Responsibilities & Requirements:</label>
+        <textarea name="track_description" required>{{ track.track_description }}</textarea>
+
+        <br><br>
+
+        <label>Starting Package / Budget:</label>
+        <input type="text" name="starting_package"
+               value="{{ track.starting_package }}" required>
+
+        <br><br>
+
+        <label>
+            <input type="checkbox" name="remote_friendly"
+                   {% if track.remote_friendly %}checked{% endif %}>
+            Remote Work Permitted
+        </label>
+
+        <br><br>
+
+        <label>Track Image URL:</label>
+        <input type="url" name="track_image"
+               value="{{ track.track_image }}">
+
+        <br><br>
+
+        <button type="submit">Update Track</button>
+    </form>
+
+</body>
+</html>

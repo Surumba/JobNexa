@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post New Job | JobNexa</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="add-job-page">
+
+<div class="container">
+
+    <h1>Post New Job Notification</h1>
+
+    <p class="subtitle">
+        Fill in all details to publish a new job opportunity for candidates.
+    </p>
+
+    <form method="post" action="{% url 'add_job' %}">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Job Title: *</label>
+            <input type="text" name="job_title"
+            placeholder="e.g. Senior Python Developer" required>
+        </div>
+
+        <div class="form-group">
+            <label>Company Name: *</label>
+            <input type="text" name="company_name"
+            placeholder="e.g. Infosys, Wipro, TCS" required>
+        </div>
+
+        <div class="form-group">
+            <label>Job Role: *</label>
+            <input type="text" name="job_role"
+            placeholder="e.g. Backend Developer" required>
+        </div>
+
+        <div class="form-group">
+            <label>Employment Type: *</label>
+            <select name="employment_type" required>
+                <option value="Full-Time" selected>Full-Time</option>
+                <option value="Part-Time">Part-Time</option>
+                <option value="Internship">Internship</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Experience Required: *</label>
+            <input type="text" name="experience_required"
+            placeholder="e.g. Fresher, 0-2 years" required>
+        </div>
+
+        <div class="form-group">
+            <label>Required Skills: *</label>
+            <input type="text" name="required_skills"
+            placeholder="e.g. Python, Django, SQL" required>
+        </div>
+
+        <div class="form-group">
+            <label>Job Location: *</label>
+            <input type="text" name="job_location"
+            placeholder="e.g. Bangalore, Remote" required>
+        </div>
+
+        <div class="form-group">
+            <label>Salary / Package: *</label>
+            <input type="text" name="salary_package"
+            placeholder="e.g. ₹8,00,000 - ₹12,00,000" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Openings: *</label>
+            <input type="number" name="number_of_openings"
+            min="1" value="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Application Deadline: *</label>
+            <input type="date" name="application_deadline" required>
+        </div>
+
+        <div class="form-group">
+            <label>Job Status: *</label>
+            <select name="job_status" required>
+                <option value="Active" selected>Active</option>
+                <option value="Closed">Closed</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Apply Link: *</label>
+            <input type="url" name="apply_link"
+            placeholder="https://careers.company.com/apply" required>
+        </div>
+
+        <div class="form-group">
+            <label>Company Logo / Banner URL:</label>
+            <input type="url" name="company_logo"
+            placeholder="https://example.com/logo.png">
+        </div>
+
+        <div class="form-group">
+            <label>Job Description: *</label>
+            <textarea name="job_description" rows="5"
+            placeholder="Enter job responsibilities and qualifications..."
+            required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Post Job Notification
+        </button>
+
+    </form>
+
+    <a href="{% url 'admin_home' %}" class="back-link">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

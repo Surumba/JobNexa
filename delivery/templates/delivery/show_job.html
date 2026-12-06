@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Jobs | JobNexa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #f4eee5;
+            font-family: Arial, sans-serif;
+            color: #263b35;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #075b4c;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .navigation {
+            margin-bottom: 25px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 11px 17px;
+            margin: 5px;
+            background: #075b4c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .navigation a:hover {
+            background: #064638;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th {
+            background: #e1eee9;
+            color: #183d32;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            line-height: 1.6;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: #f5faf8;
+        }
+
+        .logo-thumb {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 11px;
+            margin: 3px 0;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            background: #075b4c;
+        }
+
+        .delete {
+            background: #b53245;
+        }
+
+        .view {
+            background: #286a96;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Manage Posted Jobs</h1>
+
+    <p class="subtitle">
+        Admin panel to view, update, delete and manage all posted job notifications.
+    </p>
+
+    <div class="navigation">
+        <a href="{% url 'open_add_job' %}">+ Post New Job</a>
+        <a href="{% url 'admin_home' %}">Admin Dashboard</a>
+        <a href="{% url 'signout' %}">Log Out</a>
+    </div>
+
+    <div class="table-box">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Job Title & Company</th>
+                    <th>Logo</th>
+                    <th>Role & Skills</th>
+                    <th>Location & Type</th>
+                    <th>Experience & Openings</th>
+                    <th>Salary Package</th>
+                    <th>Deadline & Status</th>
+                    <th>Operations</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for job in job_list %}
+
+                <tr>
+                    <td>
+                        <strong>{{ job.job_title }}</strong><br>
+                        {{ job.company_name }}
+                    </td>
+
+                    <td>
+                        {% if job.company_logo %}
+                            <img src="{{ job.company_logo }}"
+                                 class="logo-thumb"
+                                 alt="{{ job.company_name }} logo">
+                        {% else %}
+                            No Logo
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <strong>{{ job.job_role }}</strong><br>
+                        <small>
+                            Skills: {{ job.required_skills|truncatechars:45 }}
+                        </small>
+                    </td>
+
+                    <td>
+                        {{ job.job_location }}<br>
+                        {{ job.employment_type }}
+                    </td>
+
+                    <td>
+                        {{ job.experience_required }}<br>
+                        <small>
+                            {{ job.number_of_openings }}
+                            opening{{ job.number_of_openings|pluralize }}
+                        </small>
+                    </td>
+
+                    <td>
+                        <strong>{{ job.salary_package }}</strong>
+                    </td>
+
+                    <td>
+                        {{ job.application_deadline|default:"Ongoing" }}<br>
+                        {{ job.job_status }}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'open_update_job' job.id %}"
+                           class="btn">Update Job</a>
+
+                        <br>
+
+                        <a href="{% url 'delete_job' job.id %}"
+                           class="btn delete">Delete Job</a>
+
+                        <br>
+
+                        <a href="{% url 'view_job' job.id %}"
+                           class="btn view">View / Manage</a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="empty">
+                        No job notifications posted yet.
+                        <a href="{% url 'open_add_job' %}">
+                            Post the first job!
+                        </a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

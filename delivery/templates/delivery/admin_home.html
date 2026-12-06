@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | JobNexa</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+
+<body class="admin-dashboard">
+
+    <div class="container">
+
+        <div class="header">
+            <div>
+                <p class="heading">JOBNEXA / ADMINISTRATION</p>
+
+                <h1>Hiring Dashboard</h1>
+
+                <p class="welcome">
+                    Welcome, <strong>{{ username }}</strong>!
+                    Manage hiring drives, job notifications, and applicants.
+                </p>
+            </div>
+
+            <a href="{% url 'signout' %}" class="logout">
+                Log Out
+            </a>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h4>TOTAL JOBS POSTED</h4>
+                <h2 class="purple">{{ total_jobs }}</h2>
+            </div>
+
+            <div class="card">
+                <h4>ACTIVE JOB OPENINGS</h4>
+                <h2 class="green">{{ active_jobs }}</h2>
+            </div>
+
+            <div class="card">
+                <h4>APPLICATIONS RECEIVED</h4>
+                <h2 class="orange">{{ total_applications }}</h2>
+            </div>
+
+            <div class="card">
+                <h4>REGISTERED JOB SEEKERS</h4>
+                <h2 class="blue">{{ total_job_seekers }}</h2>
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="{% url 'open_add_job' %}">
+                Post a New Job
+            </a>
+
+            <a href="{% url 'show_job' %}">
+                Manage Posted Jobs
+            </a>
+
+            <a href="{% url 'view_applications' %}">
+                View Candidate Applications
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
